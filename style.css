@@ -1,0 +1,102 @@
+/* Colors, top bar, buttons and update banner match the pharmacy app's style.css,
+   so the two sites look like one system. */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;font-size:15px;line-height:1.55;background:#f5f5f3;color:#1a1a18;min-height:100vh}
+[hidden]{display:none !important}
+
+/* ── Sign-in overlay ── */
+#auth-overlay{position:fixed;inset:0;background:#f5f5f3;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center}
+.auth-title{font-size:17px;font-weight:500}
+.auth-sub{font-size:13px;color:#6b6b67}
+#auth-error{font-size:13px;color:#A32D2D;display:none;max-width:360px}
+
+/* ── Top bar ── */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;background:#fff;border-bottom:0.5px solid rgba(0,0,0,.15);gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.logo{width:28px;height:28px;background:#185FA5;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:12px;flex-shrink:0}
+.logo-lg{width:48px;height:48px;font-size:20px}
+.app-title{font-size:15px;font-weight:500}
+.app-sub{font-size:12px;color:#6b6b67}
+#user-info{display:flex;align-items:center;gap:8px;font-size:12px;min-width:0}
+#user-avatar{width:24px;height:24px;border-radius:50%;display:none}
+#user-email{color:#6b6b67;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#btn-signout{padding:4px 10px;border:0.5px solid rgba(0,0,0,.3);border-radius:6px;background:transparent;font-size:11px;cursor:pointer;display:none;font-family:inherit}
+#btn-signout:hover{background:#f0efe8}
+
+.file-btn{padding:8px 16px;border:0.5px solid #185FA5;border-radius:6px;background:#185FA5;color:#fff;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit}
+.file-btn:hover{background:#0C447C}
+
+/* ── Layout: sidebar + one training ── */
+#app{display:grid;grid-template-columns:250px minmax(0,1fr);align-items:start}
+.sidebar{position:sticky;top:57px;max-height:calc(100vh - 57px);overflow-y:auto;background:#fff;border-right:0.5px solid rgba(0,0,0,.15);min-height:calc(100vh - 57px);padding:16px 0}
+.sidebar-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#6b6b67;padding:0 18px 8px}
+#video-list{list-style:none;counter-reset:f}
+#video-list li{counter-increment:f}
+#video-list a{display:flex;gap:8px;padding:8px 18px;font-size:13px;color:#1a1a18;text-decoration:none;border-left:3px solid transparent}
+#video-list a::before{content:counter(f) ".";color:#6b6b67;min-width:18px}
+#video-list a:hover{background:#f0efe8;color:#185FA5}
+#video-list a.active{background:#E6F1FB;color:#0C447C;font-weight:500;border-left-color:#185FA5}
+
+.mobile-picker{display:none}
+
+/* ── Training page ── */
+#video-page{padding:24px 28px 40px;min-width:0}
+.training{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.training-count{font-size:12px;font-weight:500;color:#185FA5;text-transform:uppercase;letter-spacing:.05em}
+.training h1{font-size:26px;font-weight:600;line-height:1.25;margin-top:-10px}
+.training-image{width:100%;max-height:360px;object-fit:cover;border-radius:10px;border:0.5px solid rgba(0,0,0,.12);background:#e9e8e2}
+
+.card{background:#fff;border:0.5px solid rgba(0,0,0,.15);border-radius:10px;padding:18px 20px}
+.card h2{font-size:16px;font-weight:600;color:#0C447C;margin-bottom:8px}
+.text p + p,.text p + ul,.text ul + p,.text ul + ul{margin-top:10px}
+.text ul{padding-left:22px}
+.text li + li{margin-top:4px}
+.why{border-left:4px solid #185FA5}
+.muted{color:#6b6b67;font-size:14px;margin-top:10px}
+
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-missing{display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:#e9e8e2;color:#6b6b67;font-size:14px;border:1px dashed rgba(0,0,0,.25)}
+
+/* Collapsible transcription */
+.card.transcript{padding:0}
+.transcript summary{cursor:pointer;padding:14px 20px;font-size:16px;font-weight:600;color:#0C447C;list-style:none;display:flex;align-items:center;gap:10px;user-select:none}
+.transcript summary::-webkit-details-marker{display:none}
+.transcript summary::before{content:"";width:8px;height:8px;border-right:2px solid #185FA5;border-bottom:2px solid #185FA5;transform:rotate(-45deg);transition:transform .15s;flex-shrink:0}
+.transcript[open] summary::before{transform:rotate(45deg)}
+.transcript summary:hover{background:#f7f7f5;border-radius:10px}
+.transcript > :not(summary){margin:0 20px}
+.transcript .muted{margin-bottom:16px}
+.pdf-frame{height:75vh;min-height:420px;border:0.5px solid rgba(0,0,0,.15);border-radius:6px;overflow:hidden;background:#e9e8e2}
+.pdf-frame iframe{width:100%;height:100%;border:0}
+.transcript .pdf-link{display:inline-block;margin:10px 20px 16px;font-size:13px;color:#185FA5}
+
+/* Previous / next */
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:6px}
+.pager-btn{padding:9px 14px;border:0.5px solid #185FA5;border-radius:6px;color:#185FA5;text-decoration:none;font-size:13px;font-weight:500;background:#fff;max-width:48%}
+.pager-btn:hover{background:#E6F1FB}
+.pager-btn.next{margin-left:auto;text-align:right}
+.empty{padding:40px;text-align:center;color:#6b6b67}
+
+/* ── Update banner (same as pharmacy app) ── */
+#update-banner{position:fixed;right:20px;bottom:20px;z-index:400;display:flex;align-items:center;gap:12px;background:#185FA5;color:#fff;padding:10px 14px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.22);font-size:13px}
+#update-banner button{padding:5px 12px;border:none;border-radius:6px;background:#fff;color:#185FA5;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+#update-banner button:hover{background:#E6F1FB}
+
+/* ── Phones / narrow screens: dropdown instead of sidebar ── */
+@media (max-width:800px){
+  #app{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .mobile-picker{display:flex;align-items:center;gap:8px;padding:10px 16px;background:#f0efe8;border-bottom:0.5px solid rgba(0,0,0,.15)}
+  .mobile-picker label{font-size:13px;font-weight:500;flex-shrink:0}
+  .mobile-picker select{flex:1;min-width:0;padding:7px 8px;font-size:14px;border:0.5px solid rgba(0,0,0,.3);border-radius:6px;background:#fff;font-family:inherit}
+  #video-page{padding:16px 16px 32px}
+  .training h1{font-size:22px}
+  .card{padding:14px 16px}
+  .card.transcript{padding:0}
+  .transcript summary{padding:12px 16px}
+  .transcript > :not(summary){margin:0 16px}
+  .transcript .pdf-link{margin:10px 16px 14px}
+  .pdf-frame{height:65vh;min-height:320px}
+  #update-banner{left:16px;right:16px;bottom:16px}
+}

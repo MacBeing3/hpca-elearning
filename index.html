@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Formations du personnel — HPCA</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- Sign-in screen. Covers everything until auth.js confirms an allowed account. -->
+<div id="auth-overlay">
+  <div class="logo logo-lg">▶</div>
+  <div class="auth-title">Formations du personnel</div>
+  <div class="auth-sub">Connectez-vous pour continuer</div>
+  <button id="g-signin-btn" class="file-btn">Se connecter avec Google</button>
+  <div id="auth-error"></div>
+</div>
+
+<!-- Top bar (same look as the pharmacy app) -->
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="logo">▶</div>
+    <div>
+      <div class="app-title">Formations du personnel</div>
+      <div class="app-sub">Vidéos de formation — HPCA</div>
+    </div>
+  </div>
+  <div id="user-info">
+    <img id="user-avatar" alt=""/>
+    <span id="user-email"></span>
+    <button onclick="signOut()" id="btn-signout">Déconnexion</button>
+  </div>
+</div>
+
+<!-- App: menu on the left (a dropdown on phones), one training per page on the right.
+     Stays hidden until sign-in; app.js fills it in from videos.js. -->
+<div id="app" hidden>
+  <nav class="sidebar" aria-label="Liste des formations">
+    <div class="sidebar-title">Formations</div>
+    <ol id="video-list"></ol>
+  </nav>
+
+  <div class="mobile-picker">
+    <label for="video-select">Formation :</label>
+    <select id="video-select"></select>
+  </div>
+
+  <main id="video-page"></main>
+</div>
+
+<!-- Order matters: videos.js defines VIDEOS, auth.js calls startApp() from app.js,
+     updater.js checks the sign-in overlay. -->
+<script src="videos.js"></script>
+<script src="auth.js"></script>
+<script src="app.js"></script>
+<script src="updater.js"></script>
+</body>
+</html>
